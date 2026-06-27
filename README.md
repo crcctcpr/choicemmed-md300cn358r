@@ -14,9 +14,9 @@
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Status](https://img.shields.io/badge/status-works%20on%20my%20machine-success)
 
-**Keywords:** reverse engineering · Bluetooth Low Energy · BLE · GATT · pulse oximeter ·
-SpO2 · heart rate · PPG · photoplethysmography · HRV · heart rate variability · RMSSD ·
-perfusion index · bleak · Python · quantified self · biohacking · health hacking.
+**Keywords:** reverse engineering · Bluetooth Low Energy · BLE · GATT · protocol ·
+interoperability · pulse oximeter · SpO2 · heart rate · PPG · photoplethysmography ·
+HRV · heart rate variability · RMSSD · perfusion index · bleak · Python · maker · DIY.
 
 ---
 
@@ -240,11 +240,12 @@ for manufacturer specifications and a photo of the real unit.
 
 ## License
 
-[MIT](LICENSE) © 2026 Carlos Cabrera.
+[MIT](LICENSE) © 2026 Carlos Cabrera. See also [NOTICE](NOTICE) for trademark,
+non-clinical-use, and reverse-engineering statements.
 
 ---
 
 > **Suggested GitHub topics** (Settings → Topics) for discoverability:
 > `pulse-oximeter` `spo2` `ble` `bluetooth-low-energy` `reverse-engineering` `bleak`
-> `ppg` `heart-rate-variability` `hrv` `photoplethysmography` `gatt` `python` `flask`
-> `quantified-self` `biohacking` `choicemmed` `health`
+> `ppg` `heart-rate-variability` `hrv` `photoplethysmography` `gatt` `protocol`
+> `interoperability` `python` `flask` `choicemmed`

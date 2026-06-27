@@ -1,0 +1,36 @@
+oxi — Choicemmed MD300CN358R BLE Pulse Oximeter Toolkit
+Copyright (c) 2026 Carlos Cabrera
+Licensed under the MIT License (see LICENSE).
+
+================================================================================
+NOT A MEDICAL DEVICE — NOT FOR CLINICAL USE
+================================================================================
+
+This is an independent, unofficial, hobby/research reverse-engineering project.
+It is NOT a medical device and produces NO clinically validated output. Do not
+use it to diagnose, treat, monitor, or make any decision about a health
+condition. For any health concern, consult a qualified clinician and use a
+properly regulated, cleared/approved device. The software is provided "AS IS",
+without warranty of any kind; you use it entirely at your own risk (see LICENSE).
+
+================================================================================
+TRADEMARKS / NO AFFILIATION
+================================================================================
+
+"Choicemmed" and "MD300CN358R" are names/marks of their respective owner(s).
+They are used here solely for nominative, descriptive purposes — to identify the
+specific third-party device this software interoperates with. This project is
+NOT affiliated with, authorized by, sponsored by, or endorsed by Choicemmed or
+any of its affiliates. All trademarks are the property of their respective owners.
+
+================================================================================
+REVERSE ENGINEERING / INTEROPERABILITY
+================================================================================
+
+The protocol details documented here were derived by passively observing the
+unencrypted Bluetooth Low Energy notifications broadcast by a lawfully obtained
+device, for the purpose of interoperability and personal/educational research.
+The software reads (subscribes to) device notifications only; it does not write
+commands to the device, and it circumvents no technological protection measure.
+No manufacturer firmware, application code, or other copyrighted material is
+copied or redistributed by this project.

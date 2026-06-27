@@ -84,6 +84,9 @@ async def run(mac, csv_path):
 
     async with BleakClient(dev) as client:
         print(f"[+] connected to {dev.address}", file=sys.stderr, flush=True)
+        print("[!] NOT FOR MEDICAL USE — hobby/research tool, output is not "
+              "clinically validated. Do not use for diagnosis or treatment.",
+              file=sys.stderr, flush=True)
         await client.start_notify(FFF1, cb)
         try:
             while True:
