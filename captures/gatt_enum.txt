@@ -1,0 +1,59 @@
+[*] Pre-scan 6s to seat AA:BB:CC:DD:EE:FF
+[+] AA:BB:CC:DD:EE:FF seen in scan
+[+] Connected: mtu=23
+  [svc] 6e400001-b5a3-f393-e0a9-e50e24dcca9e  (vendor-specific)
+    - 0000fff0-0000-1000-8000-00805f9b34fb  [indicate]
+    - 0000fff2-0000-1000-8000-00805f9b34fb  [read]
+        = 43 11 20 00 00 00 00  |  'C. ....'
+    - 0000fff3-0000-1000-8000-00805f9b34fb  [write-without-response,write,notify]
+    - 0000fff4-0000-1000-8000-00805f9b34fb  [write-without-response,write,indicate]
+    - 0000fff1-0000-1000-8000-00805f9b34fb  [notify]
+  [svc] 00001800-0000-1000-8000-00805f9b34fb  Generic Access
+    - 00002a01-0000-1000-8000-00805f9b34fb  [read]  Appearance
+        = 00 00  |  '..'
+    - 00002a00-0000-1000-8000-00805f9b34fb  [read]  Device Name
+        = 4d 44 33 30 30 43 4e 33 35 38 52 00  |  'MD300CN358R.'
+  [svc] 00001801-0000-1000-8000-00805f9b34fb  Generic Attribute
+    - 00002b29-0000-1000-8000-00805f9b34fb  [read,write]
+        = 01  |  '.'
+    - 00002a05-0000-1000-8000-00805f9b34fb  [indicate]  Service Changed
+    - 00002b2a-0000-1000-8000-00805f9b34fb  [read]
+        = 96 19 6d 1e 5c 63 f5 dd ba 6a d3 7b 89 29 5c ae  |  '..m.\\c...j.{.)\\.'
+  [svc] 43680000-6365-6d6d-6564-000001000000  (vendor-specific)
+    - 43680004-6365-6d6d-6564-000001000000  [notify]
+    - 43680001-6365-6d6d-6564-000001000000  [read]
+        = ff ee dd cc bb aa  |  '......'    (device BD_ADDR, byte-reversed — redacted)
+    - 43680002-6365-6d6d-6564-000001000000  [read]
+        = 00 00  |  '..'
+    - 43680003-6365-6d6d-6564-000001000000  [write-without-response,write]
+  [svc] 00002600-0000-1000-8000-00805f9b34fb  (vendor-specific)
+    - 00007001-0000-1000-8000-00805f9b34fb  [read,write-without-response]
+        = 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  |  '...........................'
+    - 00007000-0000-1000-8000-00805f9b34fb  [write,indicate]
+  [svc] 00001805-0000-1000-8000-00805f9b34fb  (vendor-specific)
+    - 00002a2b-0000-1000-8000-00805f9b34fb  [read,write-without-response,write,notify]
+        = 00 00 00 00 00 00 00 00 00 00  |  '..........'
+  [svc] 0000180a-0000-1000-8000-00805f9b34fb  Device Information
+    - 00002a24-0000-1000-8000-00805f9b34fb  [read]  Model Number
+        = 4d 44 33 30 30 43 4e 33 35 38 52 00 00  |  'MD300CN358R..'
+    - 00002a28-0000-1000-8000-00805f9b34fb  [read]  Software Revision
+        = 31 2e 30 2e 32  |  '1.0.2'
+    - 00002a25-0000-1000-8000-00805f9b34fb  [read]  Serial Number
+        = 31 2e 30 2e 30 2e 30 2d 4c 45  |  '1.0.0.0-LE'
+    - 00002a23-0000-1000-8000-00805f9b34fb  [read]  System ID
+        = aa bb cc fe ff dd ee ff  |  '........'    (EUI-64 derived from BD_ADDR — redacted)
+    - 00002a29-0000-1000-8000-00805f9b34fb  [read]  Manufacturer Name
+        = 43 68 6f 69 63 65 6d 6d 65 64  |  'Choicemmed'
+    - 00002a50-0000-1000-8000-00805f9b34fb  [read]  PnP ID
+        = 02 5e 04 40 00 00 03  |  '.^.@...'
+    - 00002a27-0000-1000-8000-00805f9b34fb  [read]  Hardware Revision
+        = 43 53 59 32 38 31 2d 31 2e 30 2e 31  |  'CSY281-1.0.1'
+    - 00002a26-0000-1000-8000-00805f9b34fb  [read]  Firmware Revision
+        = 41 42 31 2e 30 2e 30 43 44  |  'AB1.0.0CD'
+    - 00002a2a-0000-1000-8000-00805f9b34fb  [read]  IEEE 11073-20601 Regulatory Certification
+        = ff ee dd cc bb aa  |  '......'
+  [svc] 0000180f-0000-1000-8000-00805f9b34fb  Battery Service
+    - 00002a19-0000-1000-8000-00805f9b34fb  [read,notify]  Battery Level
+        = 64  |  'd'
+[!] EOFError:
+{'services': 8, 'characteristics': 27, 'reads_ok': 19, 'reads_err': 0, 'connected': True}

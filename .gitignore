@@ -1,0 +1,23 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# --- Personal / health data: NEVER commit your own recordings ---
+# The DB and any captured sessions contain YOUR biometric data. Keep them local.
+data/*.db
+data/*.db-wal
+data/*.db-shm
+captures/notify_*.log
+captures/session_*.csv
+captures/session_*.png
+captures/*.db
+*.scout.db
+
+# --- OS noise ---
+.DS_Store
+Thumbs.db

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block body %}
+  <h1>Sessions <span class="muted" style="font-size:14px; font-weight:400;">({{ sessions|length }})</span></h1>
+  <div class="card" style="padding:0">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th><th>When</th><th>Duration</th>
+          <th>SpO₂</th><th>HR</th><th>PI</th>
+          <th>RMSSD</th><th>SDNN</th><th>RR</th>
+          <th>Tags</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for s in sessions %}
+        <tr onclick="location='{{ url_for('session_detail', sid=s.id) }}'" style="cursor:pointer">
+          <td class="muted">{{ s.id }}</td>
+          <td>{{ s.started_at|fdt }}</td>
+          <td>{{ s.duration_s|fdur }}</td>
+          <td>
+            {% if s.spo2_median is not none %}
+              <span class="pill {{ 'good' if s.spo2_median >= 95 else ('warn' if s.spo2_median >= 92 else 'bad') }}">
+                {{ s.spo2_median }}%
+              </span>
+            {% endif %}
+          </td>
+          <td>{{ '%.0f' % s.hr_mean if s.hr_mean else '—' }}</td>
+          <td>{{ '%.1f' % s.pi_mean if s.pi_mean else '—' }}%</td>
+          <td>{{ '%.1f' % s.rmssd_ms if s.rmssd_ms is not none else '—' }}</td>
+          <td>{{ '%.1f' % s.sdnn_ms if s.sdnn_ms is not none else '—' }}</td>
+          <td>{{ '%.1f' % s.resp_rate_brpm if s.resp_rate_brpm is not none else '—' }}</td>
+          <td>
+            {% if s.tag_csv %}
+              {% for t in s.tag_csv.split(',') %}<span class="tag">{{ t }}</span>{% endfor %}
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

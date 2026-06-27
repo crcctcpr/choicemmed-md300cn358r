@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+{% block body %}
+  <div class="row between">
+    <div>
+      <h1>Session {{ s.id }} <span class="muted" style="font-size:14px; font-weight:400;">— {{ s.started_at|fdt }}</span></h1>
+    </div>
+    <div>
+      <a class="btn" href="{{ url_for('sessions_list') }}">← all sessions</a>
+      <a class="btn" href="{{ url_for('session_csv', sid=s.id) }}">CSV</a>
+      <form action="{{ url_for('reanalyze', sid=s.id) }}" method="post" style="display:inline">
+        <button type="submit">Re-analyze</button>
+      </form>
+      <form action="{{ url_for('delete_session', sid=s.id) }}" method="post" style="display:inline">
+        <button type="submit" class="bad" onclick="return confirm('Delete session {{ s.id }}?')">Delete</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="grid grid-4">
+    <div class="card stat">
+      <div class="label">SpO₂ median</div>
+      <div class="val">{{ s.spo2_median or '—' }}<span class="unit">%</span></div>
+      <div class="sub">{{ s.spo2_min }}–{{ s.spo2_max }}  ·  mean {{ '%.1f' % s.spo2_mean if s.spo2_mean else '—' }}</div>
+    </div>
+    <div class="card stat">
+      <div class="label">HR mean</div>
+      <div class="val">{{ '%.0f' % s.hr_mean if s.hr_mean else '—' }}<span class="unit">bpm</span></div>
+      <div class="sub">σ {{ '%.1f' % s.hr_stdev if s.hr_stdev is not none else '—' }} · {{ s.hr_min }}–{{ s.hr_max }}</div>
+    </div>
+    <div class="card stat">
+      <div class="label">PI mean</div>
+      <div class="val">{{ '%.1f' % s.pi_mean if s.pi_mean else '—' }}<span class="unit">%</span></div>
+      <div class="sub">{{ '%.1f' % s.pi_min if s.pi_min else '—' }}–{{ '%.1f' % s.pi_max if s.pi_max else '—' }}</div>
+    </div>
+    <div class="card stat">
+      <div class="label">Duration</div>
+      <div class="val">{{ s.duration_s|fdur }}</div>
+      <div class="sub">{{ s.n_status }} status · {{ s.n_ppg }} PPG</div>
+    </div>
+  </div>
+
+  {% if s.rmssd_ms is not none %}
+  <h2>HRV  <span class="muted" style="font-size:11px; font-weight:400;">(from {{ s.n_beats }} clean beats)</span></h2>
+  <div class="grid grid-4">
+    <div class="card stat">
+      <div class="label">RMSSD</div>
+      <div class="val">{{ '%.1f' % s.rmssd_ms }}<span class="unit">ms</span></div>
+      <div class="sub">vagal tone · ref 20–50</div>
+    </div>
+    <div class="card stat">
+      <div class="label">SDNN</div>
+      <div class="val">{{ '%.1f' % s.sdnn_ms }}<span class="unit">ms</span></div>
+      <div class="sub">overall variability</div>
+    </div>
+    <div class="card stat">
+      <div class="label">pNN50</div>
+      <div class="val">{{ '%.1f' % s.pnn50_pct }}<span class="unit">%</span></div>
+      <div class="sub">parasympathetic</div>
+    </div>
+    <div class="card stat">
+      <div class="label">RR</div>
+      <div class="val">{{ '%.1f' % s.resp_rate_brpm if s.resp_rate_brpm else '—' }}<span class="unit">brpm</span></div>
+      <div class="sub">{% if not s.resp_rate_brpm %}needs ≥60 s{% else %}from PI envelope{% endif %}</div>
+    </div>
+  </div>
+  {% endif %}
+
+  <div id="plot_status" class="plot" style="height:340px"></div>
+  {% if s.n_ppg %}
+    <div id="plot_ppg" class="plot" style="height:260px"></div>
+  {% endif %}
+  <div id="plot_ibi" class="plot" style="height:220px; display:none;"></div>
+
+  <div class="card">
+    <form method="post" action="{{ url_for('update_tags', sid=s.id) }}">
+      <label class="muted" style="display:block; margin-bottom:6px;">Tags (comma-separated)</label>
+      <input type="text" name="tags" id="tags_input" value="{{ tags|join(', ') }}"
+             placeholder="morning, post-run, post-coffee, feeling stressed, …"
+             list="all_tags" autocomplete="off">
+      <datalist id="all_tags">
+        {% for t in all_tags %}<option value="{{ t }}">{% endfor %}
+      </datalist>
+      {% if all_tags %}
+        <div class="muted" style="margin-top:6px; font-size:11px;">
+          known:
+          {% for t in all_tags %}
+            <span class="tag" style="cursor:pointer" onclick="addTag('{{ t }}')">{{ t }}</span>
+          {% endfor %}
+        </div>
+      {% endif %}
+      <label class="muted" style="display:block; margin:12px 0 6px;">Notes</label>
+      <textarea name="notes" placeholder="Sleep, meal, medication, posture, stress, mood…">{{ s.notes or '' }}</textarea>
+      <div style="margin-top:10px"><button type="submit">Save</button></div>
+    </form>
+  </div>
+
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+  <script>
+    const D = {{ payload_json|safe }};
+
+    function addTag(name) {
+      const el = document.getElementById('tags_input');
+      const cur = el.value.split(',').map(s => s.trim()).filter(Boolean);
+      if (cur.includes(name)) return;
+      cur.push(name);
+      el.value = cur.join(', ');
+    }
+
+    const dark = {
+      paper_bgcolor: '#161b22', plot_bgcolor: '#161b22',
+      font: { color: '#e6edf3', family: '-apple-system, Segoe UI, Roboto, sans-serif', size: 12 },
+      margin: { t: 30, r: 50, b: 40, l: 50 },
+      xaxis: { gridcolor: '#2a3340', zerolinecolor: '#2a3340' },
+      yaxis: { gridcolor: '#2a3340', zerolinecolor: '#2a3340' },
+      yaxis2: { overlaying: 'y', side: 'right', gridcolor: 'transparent' },
+      legend: { orientation: 'h', y: 1.12 },
+    };
+
+    Plotly.newPlot('plot_status', [
+      { x: D.status.t, y: D.status.spo2, name: 'SpO₂ (%)', mode: 'lines',
+        line: { color: '#f85149', width: 1.6 } },
+      { x: D.status.t, y: D.status.hr, name: 'HR (bpm)', mode: 'lines', yaxis: 'y2',
+        line: { color: '#58a6ff', width: 1.6 } },
+      { x: D.status.t, y: D.status.pi, name: 'PI (%)', mode: 'lines', yaxis: 'y2',
+        line: { color: '#bc8cff', width: 1.0, dash: 'dot' } },
+    ], {
+      ...dark,
+      title: { text: 'Status stream (1 Hz)', x: 0.01, font: { size: 13 } },
+      xaxis: { ...dark.xaxis, title: 'time (s)' },
+      yaxis: { ...dark.yaxis, title: 'SpO₂ (%)', range: [88, 100] },
+      yaxis2: { ...dark.yaxis2, title: 'HR / PI' },
+    }, { displaylogo: false, responsive: true });
+
+    {% if s.n_ppg %}
+    const ppgTraces = [
+      { x: D.ppg.t, y: D.ppg.val, name: 'PPG', mode: 'lines',
+        line: { color: '#3fb950', width: 0.9 } },
+    ];
+    if (D.hrv && D.hrv.peak_t.length) {
+      ppgTraces.push({
+        x: D.hrv.peak_t, y: D.hrv.peak_y, name: 'beats',
+        mode: 'markers', marker: { color: '#f85149', size: 7, symbol: 'circle-open' },
+      });
+    }
+    Plotly.newPlot('plot_ppg', ppgTraces, {
+      ...dark,
+      title: { text: 'PPG waveform (~120 Hz)' + (D.hrv ? '  +  detected beats' : ''),
+               x: 0.01, font: { size: 13 } },
+      xaxis: { ...dark.xaxis, title: 'time (s)' },
+      yaxis: { ...dark.yaxis, title: 'raw' },
+    }, { displaylogo: false, responsive: true });
+
+    if (D.hrv && D.hrv.ibi_ms.length) {
+      document.getElementById('plot_ibi').style.display = 'block';
+      Plotly.newPlot('plot_ibi', [
+        { x: D.hrv.ibi_t, y: D.hrv.ibi_ms, name: 'IBI (ms)',
+          mode: 'lines+markers',
+          line: { color: '#d29922', width: 1.2 },
+          marker: { color: '#d29922', size: 4 } },
+      ], {
+        ...dark,
+        title: { text: 'Inter-beat interval (tachogram)', x: 0.01, font: { size: 13 } },
+        xaxis: { ...dark.xaxis, title: 'time (s)' },
+        yaxis: { ...dark.yaxis, title: 'IBI (ms)' },
+      }, { displaylogo: false, responsive: true });
+    }
+    {% endif %}
+  </script>
+{% endblock %}

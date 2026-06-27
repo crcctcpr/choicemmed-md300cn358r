@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block body %}
+  <h1>Dashboard</h1>
+
+  {% if sessions %}
+    {% set latest = sessions[0] %}
+    <div class="grid grid-4">
+      <div class="card stat">
+        <div class="label">Last SpO₂</div>
+        <div class="val">{{ latest.spo2_median or '—' }}<span class="unit">%</span></div>
+        <div class="sub">range {{ latest.spo2_min }}–{{ latest.spo2_max }}</div>
+      </div>
+      <div class="card stat">
+        <div class="label">Last HR</div>
+        <div class="val">{{ '%.0f' % latest.hr_mean if latest.hr_mean else '—' }}<span class="unit">bpm</span></div>
+        <div class="sub">σ {{ '%.1f' % latest.hr_stdev if latest.hr_stdev is not none else '—' }} · {{ latest.hr_min }}–{{ latest.hr_max }}</div>
+      </div>
+      <div class="card stat">
+        <div class="label">Last PI</div>
+        <div class="val">{{ '%.1f' % latest.pi_mean if latest.pi_mean else '—' }}<span class="unit">%</span></div>
+        <div class="sub">{{ '%.1f' % latest.pi_min if latest.pi_min else '—' }}–{{ '%.1f' % latest.pi_max if latest.pi_max else '—' }}</div>
+      </div>
+      <div class="card stat">
+        <div class="label">Sessions logged</div>
+        <div class="val">{{ sessions|length }}</div>
+        <div class="sub">most recent {{ latest.started_at|fdt }}</div>
+      </div>
+    </div>
+  {% else %}
+    <div class="card">
+      <p>No sessions yet. Start the recorder daemon, then put your finger in the oximeter:</p>
+      <pre style="background:var(--bg); padding:12px; border-radius:6px; color:var(--muted)">python -m app record</pre>
+    </div>
+  {% endif %}
+
+  <h2>Recent sessions</h2>
+  <div class="card" style="padding: 0;">
+    <table>
+      <thead>
+        <tr>
+          <th>When</th><th>Duration</th><th>SpO₂</th><th>HR</th><th>PI</th><th>Tags</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for s in sessions %}
+        <tr onclick="location='{{ url_for('session_detail', sid=s.id) }}'" style="cursor:pointer">
+          <td>{{ s.started_at|fdt }}</td>
+          <td>{{ s.duration_s|fdur }}</td>
+          <td>
+            {% if s.spo2_median is not none %}
+              <span class="pill {{ 'good' if s.spo2_median >= 95 else ('warn' if s.spo2_median >= 92 else 'bad') }}">
+                {{ s.spo2_median }}%
+              </span>
+            {% endif %}
+          </td>
+          <td>{{ '%.0f' % s.hr_mean if s.hr_mean else '—' }} bpm</td>
+          <td>{{ '%.1f' % s.pi_mean if s.pi_mean else '—' }}%</td>
+          <td>
+            {% if s.tag_csv %}
+              {% for t in s.tag_csv.split(',') %}<span class="tag">{{ t }}</span>{% endfor %}
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

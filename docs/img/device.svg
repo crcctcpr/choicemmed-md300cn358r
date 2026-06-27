@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="300" viewBox="0 0 520 300" font-family="-apple-system,Segoe UI,Roboto,sans-serif">
+  <rect width="520" height="300" fill="#0d1117"/>
+  <!-- title -->
+  <text x="24" y="38" fill="#e6edf3" font-size="20" font-weight="700">Choicemmed MD300CN358R</text>
+  <text x="24" y="60" fill="#7d8590" font-size="13">Fingertip pulse oximeter · BLE</text>
+
+  <!-- oximeter body (clamshell) -->
+  <g transform="translate(150,95)">
+    <!-- upper shell -->
+    <path d="M10,40 Q10,10 50,10 L150,10 Q210,10 210,55 L210,80 Q210,95 175,95 L60,95 Q10,95 10,70 Z" fill="#1f6feb" stroke="#388bfd" stroke-width="2"/>
+    <!-- finger slot -->
+    <path d="M175,40 Q210,40 210,62 Q210,84 175,84 L120,84 Q120,40 120,40 Z" fill="#0d1117" opacity="0.55"/>
+    <!-- display -->
+    <rect x="28" y="26" width="92" height="54" rx="6" fill="#04130a" stroke="#10301c" stroke-width="1.5"/>
+    <text x="36" y="50" fill="#3fb950" font-size="11">%SpO₂</text>
+    <text x="74" y="58" fill="#3fb950" font-size="28" font-weight="700">98</text>
+    <text x="36" y="74" fill="#58a6ff" font-size="11">PR</text>
+    <text x="74" y="76" fill="#58a6ff" font-size="16" font-weight="700">72</text>
+    <!-- tiny ppg trace on display -->
+    <polyline points="30,40 40,40 44,30 48,44 52,40 64,40 68,32 72,44 76,40 116,40"
+      fill="none" stroke="#3fb950" stroke-width="1.2" opacity="0.8"/>
+    <!-- bluetooth glyph -->
+    <g transform="translate(182,18)">
+      <circle cx="0" cy="0" r="13" fill="#0d1117" stroke="#388bfd" stroke-width="1.5"/>
+      <path d="M-3,-6 L4,-2 L-2,3 M-2,-3 L4,2 L-3,6 L-3,-6" fill="none" stroke="#58a6ff" stroke-width="1.6" stroke-linejoin="round"/>
+    </g>
+  </g>
+
+  <!-- BLE radiating waves -->
+  <g transform="translate(395,118)" stroke="#388bfd" fill="none" opacity="0.7">
+    <path d="M0,0 Q14,12 0,24" stroke-width="2"/>
+    <path d="M10,-6 Q30,12 10,30" stroke-width="2" opacity="0.6"/>
+    <path d="M20,-12 Q46,12 20,36" stroke-width="2" opacity="0.4"/>
+  </g>
+
+  <text x="24" y="278" fill="#7d8590" font-size="11">Illustration — see README for the official product page · not affiliated with Choicemmed</text>
+</svg>

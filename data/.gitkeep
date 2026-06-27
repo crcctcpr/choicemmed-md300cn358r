@@ -1,0 +1,2 @@
+# The SQLite session store (oxi.db) is created here on first run.
+# It holds YOUR biometric recordings and is gitignored — keep it that way.
